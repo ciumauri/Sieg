@@ -1,15 +1,17 @@
-import { DonationDetails } from "@/components/donations/donation-details"
+import { DonationDetails } from "@/components/donations/donation-details";
 
 interface DonationPageProps {
-  params: {
-    id: string
-  }
+  params: Promise<{
+    id: string;
+  }>;
 }
 
-export default function DonationPage({ params }: DonationPageProps) {
+export default async function DonationPage({ params }: DonationPageProps) {
+  const { id } = await params;
+
   return (
     <div className="container py-6">
-      <DonationDetails donationId={params.id} />
+      <DonationDetails donationId={id} />
     </div>
-  )
+  );
 }

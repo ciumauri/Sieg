@@ -1,12 +1,12 @@
 import { DonationForm } from "@/components/donations/donation-form";
 
-interface EditDonationPageProps {
-  params: {
-    id: string;
-  };
-}
+export default async function EditDonationPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
-export default function EditDonationPage({ params }: EditDonationPageProps) {
   return (
     <div className="container py-6 space-y-6">
       <div>
@@ -18,7 +18,7 @@ export default function EditDonationPage({ params }: EditDonationPageProps) {
       <DonationForm
         isEditing={true}
         initialData={{
-          id: params.id,
+          id,
           type: "food_basket",
           items: [],
           recipientType: "registered",
