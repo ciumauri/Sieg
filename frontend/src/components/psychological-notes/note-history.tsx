@@ -93,7 +93,7 @@ export function NoteHistory({ notes, childName }: NoteHistoryProps) {
               <Brain className="h-12 w-12 mx-auto text-gray-300 mb-2" />
               <p className="text-gray-500">Nenhum atendimento psicológico registrado</p>
               <p className="text-gray-400 text-sm">
-                Clique em "Novo Atendimento" para registrar o primeiro atendimento para {childName}
+                Clique em Novo Atendimento para registrar o primeiro atendimento para {childName}
               </p>
             </div>
           )}

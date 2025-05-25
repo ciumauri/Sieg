@@ -87,6 +87,7 @@ export function UserForm() {
       // Redirecionar para a lista de usuários
       router.push("/users")
     } catch (error) {
+      console.error("Erro ao cadastrar usuário:", error)
       toast({
         title: "Erro ao cadastrar usuário",
         description: "Ocorreu um erro ao tentar cadastrar o usuário. Tente novamente.",

@@ -52,7 +52,7 @@ import {
   DONATION_TYPE_LABELS,
   DONATION_STATUS_LABELS,
   RECIPIENT_TYPE_LABELS,
-} from "@/types/donations";
+} from "@/types/donation";
 
 interface DonationDetailsProps {
   donationId: string;

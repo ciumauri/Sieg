@@ -118,7 +118,9 @@ export default function PsychologicalNotesPage() {
   const handleChildSelect = (childId: string, familyId: string, referralId?: string) => {
     setSelectedChildId(childId)
     setSelectedFamilyId(familyId)
+    console.log("Family ID:", selectedFamilyId)
     setSelectedReferralId(referralId)
+    console.log("Referral ID:", selectedReferralId)
 
     // Simular carregamento de dados
     setTimeout(() => {

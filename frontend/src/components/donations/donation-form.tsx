@@ -37,7 +37,7 @@ import {
   type RecipientType,
   DONATION_TYPE_LABELS,
   RECIPIENT_TYPE_LABELS,
-} from "@/types/donations";
+} from "@/types/donation";
 import type { Family } from "@/types";
 
 // Mock de famílias para seleção
@@ -108,7 +108,6 @@ export function DonationForm({
     quantity: 1,
     unit: "unidade",
   });
-  const [errors, setErrors] = useState<Record<string, string>>({});
   const { toast } = useToast();
 
   // Atualiza o nome do destinatário quando uma família é selecionada

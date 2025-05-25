@@ -60,6 +60,7 @@ export function NoteEditor({ childId, childName, familyName, onSave, onCancel, i
         description: `O atendimento de ${childName} foi registrado com sucesso.`,
       })
     } catch (error) {
+      console.error("Erro ao salvar atendimento:", error)
       toast({
         title: "Erro ao salvar",
         description: "Ocorreu um erro ao tentar salvar o atendimento. Tente novamente.",

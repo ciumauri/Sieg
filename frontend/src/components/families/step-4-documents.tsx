@@ -8,17 +8,12 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { FileText, Upload, X, AlertCircle, FileIcon } from "lucide-react";
+import type { FormData } from "@/types/formData";
 
-interface Document {
-  id: string;
-  type: string;
-  file: File | null;
-  fileName: string;
-  status: "pending" | "approved" | "rejected";
-}
+type FormDocument = FormData["documents"]["documents"][0];
 
 interface DocumentsData {
-  documents: Document[];
+  documents: FormDocument[];
 }
 
 interface Step4Props {
@@ -80,7 +75,7 @@ export function Step4Documents({
       });
     } else {
       // Adicionar novo documento
-      const newDocument: Document = {
+      const newDocument: FormDocument = {
         id: Date.now().toString(),
         type: documentType,
         file,
@@ -109,10 +104,6 @@ export function Step4Documents({
 
   const getDocumentByType = (type: string) => {
     return formData.documents.find((doc) => doc.type === type);
-  };
-
-  const getDocumentLabel = (type: string) => {
-    return DOCUMENT_TYPES.find((docType) => docType.id === type)?.label || type;
   };
 
   const validateForm = () => {
@@ -215,7 +206,7 @@ export function Step4Documents({
                             size="sm"
                             className="h-8 px-2"
                             onClick={() => {
-                              const fileInput = document.getElementById(
+                              const fileInput = window.document.getElementById(
                                 `file-${docType.id}`
                               ) as HTMLInputElement;
                               if (fileInput) {

@@ -200,6 +200,7 @@ export function ChildForm({ onSubmit, families }: ChildFormProps) {
         observations: "",
       })
     } catch (error) {
+      console.log(error)
       toast({
         title: "Erro ao cadastrar criança",
         description: "Ocorreu um erro ao tentar cadastrar a criança. Tente novamente.",

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { FamilyStepper } from "@/components/families/family-stepper";
 import { Step1Responsible } from "@/components/families/step-1-responsible";
@@ -11,7 +12,7 @@ import { Step3Social } from "@/components/families/step-3-social";
 import { Step4Documents } from "@/components/families/step-4-documents";
 import { useAuth } from "@/contexts/auth-context";
 import type { Family } from "@/types";
-import { useToast } from "@/hooks/use-toast";
+import type { FormData } from "@/types";
 
 const STEPS = ["Responsável", "Membros", "Situação Social", "Documentos"];
 
@@ -105,7 +106,8 @@ const mockFamily: Family = {
 export default function EditFamilyPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [formData, setFormData] = useState({
+
+  const [formData, setFormData] = useState<FormData>({
     responsible: {
       name: "",
       cpf: "",
@@ -122,8 +124,15 @@ export default function EditFamilyPage() {
     socialSituation: {
       benefits: [],
       housingType: "",
-      crasRegistration: false,
       observations: "",
+      crasRegistration: false,
+      hasWater: false,
+      hasElectricity: false,
+      hasSewage: false,
+      hasGarbage: false,
+      housingCondition: "regular",
+      income: { amount: 0, source: [] },
+      vulnerabilities: [],
     },
     documents: {
       documents: [],
@@ -133,7 +142,6 @@ export default function EditFamilyPage() {
   const { user } = useAuth();
   const router = useRouter();
   const params = useParams();
-  const { toast } = useToast();
 
   // Verificar se o usuário é assistente social
   useEffect(() => {
@@ -148,7 +156,6 @@ export default function EditFamilyPage() {
       setLoading(true);
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      // Converter dados da família para o formato do formulário
       const responsible = mockFamily.members.find(
         (m) => m.relationship === "Mãe" || m.relationship === "Pai"
       );
@@ -167,7 +174,7 @@ export default function EditFamilyPage() {
           neighborhood: mockFamily.neighborhood,
           members: mockFamily.members.map((member) => ({
             ...member,
-            birthDate: member.birthDate.toISOString().split("T")[0],
+            birthDate: member.birthDate,
           })),
         },
         socialSituation: {
@@ -181,9 +188,8 @@ export default function EditFamilyPage() {
           },
           crasRegistration:
             mockFamily.socialSituation?.crasRegistration || false,
-          crasRegistrationDate: mockFamily.socialSituation?.crasRegistrationDate
-            ?.toISOString()
-            .split("T")[0],
+          crasRegistrationDate:
+            mockFamily.socialSituation?.crasRegistrationDate,
           hasWater: mockFamily.socialSituation?.hasWater || false,
           hasElectricity: mockFamily.socialSituation?.hasElectricity || false,
           hasSewage: mockFamily.socialSituation?.hasSewage || false,
@@ -192,7 +198,13 @@ export default function EditFamilyPage() {
           observations: mockFamily.socialSituation?.observations || "",
         },
         documents: {
-          documents: mockFamily.documents || [],
+          documents: mockFamily.documents.map((doc) => ({
+            id: doc.id,
+            type: doc.type,
+            file: null,
+            fileName: doc.fileName,
+            status: doc.status,
+          })),
         },
       });
 
@@ -202,51 +214,35 @@ export default function EditFamilyPage() {
     loadFamily();
   }, [params.id]);
 
-  const handleResponsibleDataChange = (data: any) => {
-    setFormData({
-      ...formData,
-      responsible: data,
-    });
+  const handleResponsibleDataChange = (data: FormData["responsible"]) => {
+    setFormData((prev) => ({ ...prev, responsible: data }));
   };
 
-  const handleFamilyDataChange = (data: any) => {
-    setFormData({
-      ...formData,
-      family: data,
-    });
+  const handleFamilyDataChange = (data: FormData["family"]) => {
+    setFormData((prev) => ({ ...prev, family: data }));
   };
 
-  const handleSocialSituationDataChange = (data: any) => {
-    setFormData({
-      ...formData,
-      socialSituation: data,
-    });
+  const handleSocialSituationDataChange = (
+    data: FormData["socialSituation"]
+  ) => {
+    setFormData((prev) => ({ ...prev, socialSituation: data }));
   };
 
-  const handleDocumentsDataChange = (data: any) => {
-    setFormData({
-      ...formData,
-      documents: data,
-    });
+  const handleDocumentsDataChange = (data: FormData["documents"]) => {
+    setFormData((prev) => ({ ...prev, documents: data }));
   };
 
-  const handleNext = () => {
-    setCurrentStep((prev) => prev + 1);
-  };
-
-  const handlePrevious = () => {
-    setCurrentStep((prev) => prev - 1);
-  };
+  const handleNext = () => setCurrentStep((prev) => prev + 1);
+  const handlePrevious = () => setCurrentStep((prev) => prev - 1);
 
   const handleSubmit = () => {
-    // Simulando o envio dos dados
     console.log("Dados atualizados:", formData);
 
-    router.push(`/families/${params.id}`);
-    toast({
-      title: "Família atualizada",
-      description: "As informações da família foram atualizadas com sucesso.",
+    toast("Família atualizada com sucesso!", {
+      description: `Os dados da família ${formData.family.familyName} foram atualizados.`,
     });
+
+    router.push(`/families/${params.id}`);
   };
 
   if (user?.role !== "social_worker") {

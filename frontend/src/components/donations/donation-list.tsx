@@ -55,7 +55,7 @@ import {
   type DonationStatus,
   DONATION_TYPE_LABELS,
   DONATION_STATUS_LABELS,
-} from "@/types/donations";
+} from "@/types/donation";
 
 // Dados de exemplo para doações
 const MOCK_DONATIONS: Donation[] = [

@@ -247,6 +247,7 @@ export function SocialSituationForm({
         } com sucesso.`,
       })
     } catch (error) {
+      console.error("Erro ao salvar situação social:", error)
       toast({
         title: "Erro ao salvar",
         description: "Ocorreu um erro ao tentar salvar os dados. Tente novamente.",

@@ -16,14 +16,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-
-interface FamilyMember {
-  id: string;
-  name: string;
-  birthDate: string;
-  relationship: string;
-  phone: string;
-}
+import type { FamilyMember } from "@/types/family";
 
 interface FamilyData {
   familyName: string;
@@ -51,7 +44,7 @@ export function Step2Members({
   const [currentMember, setCurrentMember] = useState<FamilyMember>({
     id: "",
     name: "",
-    birthDate: "",
+    birthDate: new Date(),
     relationship: "",
     phone: "",
   });
@@ -99,6 +92,11 @@ export function Step2Members({
     if (name === "phone") {
       const formattedPhone = formatPhone(value);
       setCurrentMember({ ...currentMember, [name]: formattedPhone });
+      return;
+    }
+
+    if (name === "birthDate") {
+      setCurrentMember({ ...currentMember, [name]: new Date(value) });
       return;
     }
 
@@ -205,7 +203,7 @@ export function Step2Members({
       setCurrentMember({
         id: "",
         name: "",
-        birthDate: "",
+        birthDate: new Date(),
         relationship: "",
         phone: "",
       });
@@ -223,7 +221,13 @@ export function Step2Members({
   };
 
   const editMember = (member: FamilyMember) => {
-    setCurrentMember(member);
+    setCurrentMember({
+      ...member,
+      birthDate:
+        member.birthDate instanceof Date
+          ? member.birthDate
+          : new Date(member.birthDate),
+    });
     setEditingMemberId(member.id);
     setIsAddingMember(true);
   };
@@ -377,7 +381,7 @@ export function Step2Members({
                         setCurrentMember({
                           id: "",
                           name: "",
-                          birthDate: "",
+                          birthDate: new Date(),
                           relationship: "",
                           phone: "",
                         });
@@ -413,7 +417,13 @@ export function Step2Members({
                         id="memberBirthDate"
                         name="birthDate"
                         type="date"
-                        value={currentMember.birthDate}
+                        value={
+                          currentMember.birthDate instanceof Date
+                            ? currentMember.birthDate
+                                .toISOString()
+                                .split("T")[0]
+                            : currentMember.birthDate
+                        }
                         onChange={handleMemberChange}
                         className={
                           errors.memberBirthDate ? "border-red-500" : ""
@@ -519,9 +529,13 @@ export function Step2Members({
                             </span>
                             <span className="flex items-center gap-1">
                               <Calendar className="h-3 w-3" />
-                              {new Date(member.birthDate).toLocaleDateString(
-                                "pt-BR"
-                              )}
+                              {currentMember.birthDate instanceof Date
+                                ? currentMember.birthDate.toLocaleDateString(
+                                    "pt-BR"
+                                  )
+                                : new Date(
+                                    currentMember.birthDate
+                                  ).toLocaleDateString("pt-BR")}
                             </span>
                             {member.phone && (
                               <span className="flex items-center gap-1">
@@ -559,7 +573,7 @@ export function Step2Members({
                   <User className="h-12 w-12 mx-auto text-gray-300 mb-2" />
                   <p className="text-gray-500">Nenhum membro adicionado</p>
                   <p className="text-gray-400 text-sm">
-                    Clique em "Adicionar Membro" para incluir pessoas na família
+                    Clique em Adicionar Membro para incluir pessoas na família
                   </p>
                 </div>
               )}

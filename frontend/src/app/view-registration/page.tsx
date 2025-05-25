@@ -10,7 +10,6 @@ import { FamilyDetails } from "@/components/view-registration/family-details"
 import { SocialSituationDetails } from "@/components/view-registration/social-situation-details"
 import { DocumentsDetails } from "@/components/view-registration/documents-details"
 import { NotesDetails } from "@/components/view-registration/notes-details"
-import { useAuth } from "@/contexts/auth-context"
 import type { Family, SocialSituation, Document, SocialNote, PsychologicalNote } from "@/types"
 
 // Dados de exemplo
@@ -231,11 +230,11 @@ export default function ViewRegistrationPage() {
   const [psychologicalNotes, setPsychologicalNotes] = useState<PsychologicalNote[]>([])
   const [activeTab, setActiveTab] = useState("family")
   const [isLoading, setIsLoading] = useState(false)
-  const { user } = useAuth()
   const router = useRouter()
 
   const handleFamilySelect = (familyId: string) => {
     setSelectedFamilyId(familyId)
+    console.log("Selected family ID:", selectedFamilyId)
     setIsLoading(true)
 
     // Simulando carregamento de dados

@@ -131,6 +131,7 @@ export function DocumentUpload({
         description: "O documento foi enviado e está aguardando aprovação.",
       })
     } catch (error) {
+      console.error("Erro ao enviar documento:", error)
       toast({
         title: "Erro ao enviar documento",
         description: "Ocorreu um erro ao tentar enviar o documento. Tente novamente.",

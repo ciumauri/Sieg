@@ -63,6 +63,7 @@ export default function EditSocialSituationPage() {
         setSocialSituation(mockSocialSituation)
         setFamilyName("Família Oliveira") // Normalmente viria da API
       } catch (error) {
+        console.error("Erro ao carregar dados:", error)
         toast({
           title: "Erro ao carregar dados",
           description: "Não foi possível carregar os dados da situação social.",

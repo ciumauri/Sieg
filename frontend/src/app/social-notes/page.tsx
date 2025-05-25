@@ -301,7 +301,8 @@ export default function SocialNotesPage() {
       });
     }
 
-    toast("Encaminhamento criado", {
+    toast({
+      title: "Encaminhamento criado",
       description: "O encaminhamento psicológico foi criado com sucesso.",
     });
   };

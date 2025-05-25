@@ -13,7 +13,18 @@ import { useToast } from "@/hooks/use-toast";
 interface SocialSituationData {
   benefits: string[];
   housingType: string;
+  housingCondition?: "good" | "regular" | "poor";
+  income?: {
+    amount: number;
+    source: string[];
+  };
   crasRegistration: boolean;
+  crasRegistrationDate?: Date;
+  hasWater: boolean;
+  hasElectricity: boolean;
+  hasSewage: boolean;
+  hasGarbage: boolean;
+  vulnerabilities?: string[];
   observations: string;
 }
 
