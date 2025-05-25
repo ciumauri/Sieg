@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { useRouter, useParams } from "next/navigation"
-import { ArrowLeft } from "lucide-react"
-import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
-import { FamilyStepper } from "@/components/families/family-stepper"
-import { Step1Responsible } from "@/components/families/step-1-responsible"
-import { Step2Members } from "@/components/families/step-2-members"
-import { Step3Social } from "@/components/families/step-3-social"
-import { Step4Documents } from "@/components/families/step-4-documents"
-import { useAuth } from "@/contexts/auth-context"
-import type { Family } from "@/types"
+import { useState, useEffect } from "react";
+import { useRouter, useParams } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FamilyStepper } from "@/components/families/family-stepper";
+import { Step1Responsible } from "@/components/families/step-1-responsible";
+import { Step2Members } from "@/components/families/step-2-members";
+import { Step3Social } from "@/components/families/step-3-social";
+import { Step4Documents } from "@/components/families/step-4-documents";
+import { useAuth } from "@/contexts/auth-context";
+import type { Family } from "@/types";
+import { useToast } from "@/hooks/use-toast";
 
-const STEPS = ["Responsável", "Membros", "Situação Social", "Documentos"]
+const STEPS = ["Responsável", "Membros", "Situação Social", "Documentos"];
 
 // Dados mockados para demonstração
 const mockFamily: Family = {
@@ -68,7 +68,8 @@ const mockFamily: Family = {
     hasSewage: false,
     hasGarbage: true,
     vulnerabilities: ["Baixa renda", "Falta de saneamento"],
-    observations: "Família em situação de vulnerabilidade social, necessita acompanhamento regular.",
+    observations:
+      "Família em situação de vulnerabilidade social, necessita acompanhamento regular.",
     createdAt: new Date(2023, 5, 15),
     createdBy: "1",
   },
@@ -99,11 +100,11 @@ const mockFamily: Family = {
     },
   ],
   createdAt: new Date(2023, 5, 15),
-}
+};
 
 export default function EditFamilyPage() {
-  const [currentStep, setCurrentStep] = useState(0)
-  const [loading, setLoading] = useState(true)
+  const [currentStep, setCurrentStep] = useState(0);
+  const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     responsible: {
       name: "",
@@ -127,27 +128,30 @@ export default function EditFamilyPage() {
     documents: {
       documents: [],
     },
-  })
+  });
 
-  const { user } = useAuth()
-  const router = useRouter()
-  const params = useParams()
+  const { user } = useAuth();
+  const router = useRouter();
+  const params = useParams();
+  const { toast } = useToast();
 
   // Verificar se o usuário é assistente social
   useEffect(() => {
     if (user && user.role !== "social_worker") {
-      router.push("/dashboard")
+      router.push("/dashboard");
     }
-  }, [user, router])
+  }, [user, router]);
 
   // Carregar dados da família
   useEffect(() => {
     const loadFamily = async () => {
-      setLoading(true)
-      await new Promise((resolve) => setTimeout(resolve, 500))
+      setLoading(true);
+      await new Promise((resolve) => setTimeout(resolve, 500));
 
       // Converter dados da família para o formato do formulário
-      const responsible = mockFamily.members.find((m) => m.relationship === "Mãe" || m.relationship === "Pai")
+      const responsible = mockFamily.members.find(
+        (m) => m.relationship === "Mãe" || m.relationship === "Pai"
+      );
 
       setFormData({
         responsible: {
@@ -169,10 +173,17 @@ export default function EditFamilyPage() {
         socialSituation: {
           benefits: mockFamily.socialSituation?.benefits || [],
           housingType: mockFamily.socialSituation?.housingType || "",
-          housingCondition: mockFamily.socialSituation?.housingCondition || "regular",
-          income: mockFamily.socialSituation?.income || { amount: 0, source: [] },
-          crasRegistration: mockFamily.socialSituation?.crasRegistration || false,
-          crasRegistrationDate: mockFamily.socialSituation?.crasRegistrationDate?.toISOString().split("T")[0],
+          housingCondition:
+            mockFamily.socialSituation?.housingCondition || "regular",
+          income: mockFamily.socialSituation?.income || {
+            amount: 0,
+            source: [],
+          },
+          crasRegistration:
+            mockFamily.socialSituation?.crasRegistration || false,
+          crasRegistrationDate: mockFamily.socialSituation?.crasRegistrationDate
+            ?.toISOString()
+            .split("T")[0],
           hasWater: mockFamily.socialSituation?.hasWater || false,
           hasElectricity: mockFamily.socialSituation?.hasElectricity || false,
           hasSewage: mockFamily.socialSituation?.hasSewage || false,
@@ -183,64 +194,63 @@ export default function EditFamilyPage() {
         documents: {
           documents: mockFamily.documents || [],
         },
-      })
+      });
 
-      setLoading(false)
-    }
+      setLoading(false);
+    };
 
-    loadFamily()
-  }, [params.id])
+    loadFamily();
+  }, [params.id]);
 
   const handleResponsibleDataChange = (data: any) => {
     setFormData({
       ...formData,
       responsible: data,
-    })
-  }
+    });
+  };
 
   const handleFamilyDataChange = (data: any) => {
     setFormData({
       ...formData,
       family: data,
-    })
-  }
+    });
+  };
 
   const handleSocialSituationDataChange = (data: any) => {
     setFormData({
       ...formData,
       socialSituation: data,
-    })
-  }
+    });
+  };
 
   const handleDocumentsDataChange = (data: any) => {
     setFormData({
       ...formData,
       documents: data,
-    })
-  }
+    });
+  };
 
   const handleNext = () => {
-    setCurrentStep((prev) => prev + 1)
-  }
+    setCurrentStep((prev) => prev + 1);
+  };
 
   const handlePrevious = () => {
-    setCurrentStep((prev) => prev - 1)
-  }
+    setCurrentStep((prev) => prev - 1);
+  };
 
   const handleSubmit = () => {
     // Simulando o envio dos dados
-    console.log("Dados atualizados:", formData)
+    console.log("Dados atualizados:", formData);
 
-    toast("Família atualizada com sucesso!", {
-      description: `Os dados da família ${formData.family.familyName} foram atualizados.`,
-    })
-
-    // Redirecionar para a visualização da família
-    router.push(`/families/${params.id}`)
-  }
+    router.push(`/families/${params.id}`);
+    toast({
+      title: "Família atualizada",
+      description: "As informações da família foram atualizadas com sucesso.",
+    });
+  };
 
   if (user?.role !== "social_worker") {
-    return null
+    return null;
   }
 
   if (loading) {
@@ -248,13 +258,18 @@ export default function EditFamilyPage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
       </div>
-    )
+    );
   }
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
       <div className="mb-6">
-        <Button variant="ghost" size="sm" className="gap-1 text-gray-600" onClick={() => router.back()}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="gap-1 text-gray-600"
+          onClick={() => router.back()}
+        >
           <ArrowLeft className="h-4 w-4" />
           Voltar
         </Button>
@@ -262,13 +277,19 @@ export default function EditFamilyPage() {
 
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Editar Família</h1>
-        <p className="text-gray-600">Atualize os dados da família cadastrada no sistema.</p>
+        <p className="text-gray-600">
+          Atualize os dados da família cadastrada no sistema.
+        </p>
       </div>
 
       <FamilyStepper steps={STEPS} currentStep={currentStep} />
 
       {currentStep === 0 && (
-        <Step1Responsible data={formData.responsible} onDataChange={handleResponsibleDataChange} onNext={handleNext} />
+        <Step1Responsible
+          data={formData.responsible}
+          onDataChange={handleResponsibleDataChange}
+          onNext={handleNext}
+        />
       )}
 
       {currentStep === 1 && (
@@ -298,5 +319,5 @@ export default function EditFamilyPage() {
         />
       )}
     </div>
-  )
+  );
 }

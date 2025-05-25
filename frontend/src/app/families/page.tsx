@@ -1,13 +1,19 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
-import { Plus, Search, Eye, Edit, Trash2, Users } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { useAuth } from "@/contexts/auth-context"
-import { useToast } from "@/hooks/use-toast"
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { Plus, Search, Eye, Edit, Trash2, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { useAuth } from "@/contexts/auth-context";
+import { useToast } from "@/hooks/use-toast";
 
 // Dados de exemplo
 const mockFamilies = [
@@ -46,65 +52,83 @@ const mockFamilies = [
     neighborhood: "Bela Vista",
     createdAt: new Date(2023, 9, 12),
   },
-]
+];
+
+interface Family {
+  id: string;
+  responsibleName: string;
+  membersCount: number;
+  neighborhood: string;
+  createdAt: Date;
+}
 
 export default function FamiliesPage() {
-  const [families, setFamilies] = useState<any[]>([])
-  const [searchTerm, setSearchTerm] = useState("")
-  const [neighborhoodFilter, setNeighborhoodFilter] = useState<string>("all")
-  const { user } = useAuth()
-  const router = useRouter()
-  const { toast } = useToast()
+  const [families, setFamilies] = useState<Family[]>([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [neighborhoodFilter, setNeighborhoodFilter] = useState<string>("all");
+  const { user } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
 
   // Verificar se o usuário tem permissão
   useEffect(() => {
     if (user && user.role !== "admin" && user.role !== "social_worker") {
-      router.push("/dashboard")
+      router.push("/dashboard");
     }
-  }, [user, router])
+  }, [user, router]);
 
   // Carregar famílias
   useEffect(() => {
     // Simulando carregamento de dados
     const loadFamilies = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      setFamilies(mockFamilies)
-    }
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      setFamilies(mockFamilies);
+    };
 
-    loadFamilies()
-  }, [])
+    loadFamilies();
+  }, []);
 
   // Extrair bairros únicos para o filtro
-  const neighborhoods = Array.from(new Set(mockFamilies.map((family) => family.neighborhood)))
+  const neighborhoods = Array.from(
+    new Set(mockFamilies.map((family) => family.neighborhood))
+  );
 
   // Filtrar famílias
   const filteredFamilies = families.filter((family) => {
-    const matchesSearch = family.responsibleName.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesNeighborhood = neighborhoodFilter === "all" || family.neighborhood === neighborhoodFilter
+    const matchesSearch = family.responsibleName
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    const matchesNeighborhood =
+      neighborhoodFilter === "all" ||
+      family.neighborhood === neighborhoodFilter;
 
-    return matchesSearch && matchesNeighborhood
-  })
+    return matchesSearch && matchesNeighborhood;
+  });
 
   const handleDeleteFamily = (familyId: string) => {
     // Simulando exclusão
-    setFamilies(families.filter((family) => family.id !== familyId))
+    setFamilies(families.filter((family) => family.id !== familyId));
 
     toast({
       title: "Família excluída",
       description: "A família foi removida com sucesso.",
-    })
-  }
+    });
+  };
 
   if (user?.role !== "admin" && user?.role !== "social_worker") {
-    return null
+    return null;
   }
 
   return (
     <div className="p-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Listagem de Famílias</h1>
-          <p className="text-gray-600">Gerencie as famílias cadastradas no sistema</p>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Listagem de Famílias
+          </h1>
+          <p className="text-gray-600">
+            Gerencie as famílias cadastradas no sistema
+          </p>
         </div>
 
         {user.role === "social_worker" && (
@@ -118,7 +142,9 @@ export default function FamiliesPage() {
       <Card className="mb-6">
         <CardHeader>
           <CardTitle>Filtros</CardTitle>
-          <CardDescription>Filtre as famílias por responsável ou bairro</CardDescription>
+          <CardDescription>
+            Filtre as famílias por responsável ou bairro
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col md:flex-row gap-4">
@@ -153,18 +179,30 @@ export default function FamiliesPage() {
       <Card>
         <CardHeader>
           <CardTitle>Famílias</CardTitle>
-          <CardDescription>{filteredFamilies.length} família(s) encontrada(s)</CardDescription>
+          <CardDescription>
+            {filteredFamilies.length} família(s) encontrada(s)
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b">
-                  <th className="py-3 px-4 text-left font-medium text-gray-600">Responsável</th>
-                  <th className="py-3 px-4 text-left font-medium text-gray-600">Membros</th>
-                  <th className="py-3 px-4 text-left font-medium text-gray-600">Bairro</th>
-                  <th className="py-3 px-4 text-left font-medium text-gray-600">Data de Cadastro</th>
-                  <th className="py-3 px-4 text-right font-medium text-gray-600">Ações</th>
+                  <th className="py-3 px-4 text-left font-medium text-gray-600">
+                    Responsável
+                  </th>
+                  <th className="py-3 px-4 text-left font-medium text-gray-600">
+                    Membros
+                  </th>
+                  <th className="py-3 px-4 text-left font-medium text-gray-600">
+                    Bairro
+                  </th>
+                  <th className="py-3 px-4 text-left font-medium text-gray-600">
+                    Data de Cadastro
+                  </th>
+                  <th className="py-3 px-4 text-right font-medium text-gray-600">
+                    Ações
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -174,10 +212,18 @@ export default function FamiliesPage() {
                       <td className="py-3 px-4">{family.responsibleName}</td>
                       <td className="py-3 px-4">{family.membersCount}</td>
                       <td className="py-3 px-4">{family.neighborhood}</td>
-                      <td className="py-3 px-4">{family.createdAt.toLocaleDateString("pt-BR")}</td>
+                      <td className="py-3 px-4">
+                        {family.createdAt.toLocaleDateString("pt-BR")}
+                      </td>
                       <td className="py-3 px-4 text-right">
                         <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="sm" onClick={() => router.push(`/families/${family.id}`)}>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() =>
+                              router.push(`/families/${family.id}`)
+                            }
+                          >
                             <Eye className="h-4 w-4" />
                             <span className="sr-only">Visualizar</span>
                           </Button>
@@ -186,7 +232,9 @@ export default function FamiliesPage() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                onClick={() => router.push(`/families/${family.id}/edit`)}
+                                onClick={() =>
+                                  router.push(`/families/${family.id}/edit`)
+                                }
                               >
                                 <Edit className="h-4 w-4" />
                                 <span className="sr-only">Editar</span>
@@ -220,5 +268,5 @@ export default function FamiliesPage() {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

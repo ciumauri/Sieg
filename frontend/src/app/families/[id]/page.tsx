@@ -1,15 +1,21 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { useRouter, useParams } from "next/navigation"
-import { ArrowLeft, Edit, Users, FileText, Heart, Trash2 } from "lucide-react"
-import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Badge } from "@/components/ui/badge"
-import { useAuth } from "@/contexts/auth-context"
-import type { Family } from "@/types"
+import { useState, useEffect } from "react";
+import { useRouter, useParams } from "next/navigation";
+import { ArrowLeft, Edit, Users, FileText, Heart, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/contexts/auth-context";
+import type { Family } from "@/types";
+import { useToast } from "@/hooks/use-toast";
 
 // Dados mockados para demonstração
 const mockFamily: Family = {
@@ -64,7 +70,8 @@ const mockFamily: Family = {
     hasSewage: false,
     hasGarbage: true,
     vulnerabilities: ["Baixa renda", "Falta de saneamento"],
-    observations: "Família em situação de vulnerabilidade social, necessita acompanhamento regular.",
+    observations:
+      "Família em situação de vulnerabilidade social, necessita acompanhamento regular.",
     createdAt: new Date(2023, 5, 15),
     createdBy: "1",
   },
@@ -95,42 +102,48 @@ const mockFamily: Family = {
     },
   ],
   createdAt: new Date(2023, 5, 15),
-}
+};
 
 export default function ViewFamilyPage() {
-  const [family, setFamily] = useState<Family | null>(null)
-  const [loading, setLoading] = useState(true)
-  const { user } = useAuth()
-  const router = useRouter()
-  const params = useParams()
+  const [family, setFamily] = useState<Family | null>(null);
+  const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
+  const router = useRouter();
+  const params = useParams();
+  const { toast } = useToast();
 
   useEffect(() => {
     // Simulando carregamento de dados
     const loadFamily = async () => {
-      setLoading(true)
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      setFamily(mockFamily)
-      setLoading(false)
-    }
+      setLoading(true);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      setFamily(mockFamily);
+      setLoading(false);
+    };
 
-    loadFamily()
-  }, [params.id])
+    loadFamily();
+  }, [params.id]);
 
   const handleDelete = () => {
-    if (confirm("Tem certeza que deseja excluir esta família? Esta ação não pode ser desfeita.")) {
-      toast("Família excluída", {
-        description: "A família foi removida com sucesso.",
-      })
-      router.push("/families")
+    if (
+      confirm(
+        "Tem certeza que deseja excluir esta família? Esta ação não pode ser desfeita."
+      )
+    ) {
+      router.push("/families");
+      toast({
+        title: "Família excluída",
+        description: "A família foi excluída com sucesso.",
+      });
     }
-  }
+  };
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
       </div>
-    )
+    );
   }
 
   if (!family) {
@@ -143,18 +156,25 @@ export default function ViewFamilyPage() {
           </Button>
         </div>
       </div>
-    )
+    );
   }
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="sm" className="gap-1 text-gray-600" onClick={() => router.back()}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="gap-1 text-gray-600"
+            onClick={() => router.back()}
+          >
             <ArrowLeft className="h-4 w-4" />
             Voltar
           </Button>
-          <h1 className="text-2xl font-bold text-gray-900">Visualizar Família</h1>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Visualizar Família
+          </h1>
         </div>
 
         {user?.role === "social_worker" && (
@@ -196,7 +216,9 @@ export default function ViewFamilyPage() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Responsável</p>
+                  <p className="text-sm font-medium text-gray-500">
+                    Responsável
+                  </p>
                   <p className="text-base">{family.responsibleName}</p>
                 </div>
                 <div>
@@ -212,8 +234,12 @@ export default function ViewFamilyPage() {
                   <p className="text-base">{family.neighborhood}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-500">Data de Cadastro</p>
-                  <p className="text-base">{family.createdAt.toLocaleDateString("pt-BR")}</p>
+                  <p className="text-sm font-medium text-gray-500">
+                    Data de Cadastro
+                  </p>
+                  <p className="text-base">
+                    {family.createdAt.toLocaleDateString("pt-BR")}
+                  </p>
                 </div>
               </div>
             </CardContent>
@@ -222,7 +248,9 @@ export default function ViewFamilyPage() {
           <Card>
             <CardHeader>
               <CardTitle>Membros da Família</CardTitle>
-              <CardDescription>{family.members.length} membro(s) cadastrado(s)</CardDescription>
+              <CardDescription>
+                {family.members.length} membro(s) cadastrado(s)
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -232,29 +260,39 @@ export default function ViewFamilyPage() {
                       <div className="space-y-2">
                         <div className="flex items-center gap-2">
                           <h4 className="font-medium">{member.name}</h4>
-                          {member.isChild && <Badge variant="secondary">Criança/Adolescente</Badge>}
+                          {member.isChild && (
+                            <Badge variant="secondary">
+                              Criança/Adolescente
+                            </Badge>
+                          )}
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
                           <div>
-                            <span className="text-gray-500">Parentesco:</span> {member.relationship}
+                            <span className="text-gray-500">Parentesco:</span>{" "}
+                            {member.relationship}
                           </div>
                           <div>
-                            <span className="text-gray-500">Data de Nascimento:</span>{" "}
+                            <span className="text-gray-500">
+                              Data de Nascimento:
+                            </span>{" "}
                             {member.birthDate.toLocaleDateString("pt-BR")}
                           </div>
                           {member.phone && (
                             <div>
-                              <span className="text-gray-500">Telefone:</span> {member.phone}
+                              <span className="text-gray-500">Telefone:</span>{" "}
+                              {member.phone}
                             </div>
                           )}
                           {member.school && (
                             <div>
-                              <span className="text-gray-500">Escola:</span> {member.school}
+                              <span className="text-gray-500">Escola:</span>{" "}
+                              {member.school}
                             </div>
                           )}
                           {member.grade && (
                             <div>
-                              <span className="text-gray-500">Série:</span> {member.grade}
+                              <span className="text-gray-500">Série:</span>{" "}
+                              {member.grade}
                             </div>
                           )}
                           {member.shift && (
@@ -263,8 +301,8 @@ export default function ViewFamilyPage() {
                               {member.shift === "morning"
                                 ? "Manhã"
                                 : member.shift === "afternoon"
-                                  ? "Tarde"
-                                  : "Integral"}
+                                ? "Tarde"
+                                : "Integral"}
                             </div>
                           )}
                         </div>
@@ -293,7 +331,9 @@ export default function ViewFamilyPage() {
                         </Badge>
                       ))
                     ) : (
-                      <p className="text-gray-500">Nenhum benefício cadastrado</p>
+                      <p className="text-gray-500">
+                        Nenhum benefício cadastrado
+                      </p>
                     )}
                   </div>
                 </CardContent>
@@ -306,34 +346,56 @@ export default function ViewFamilyPage() {
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-sm font-medium text-gray-500">Tipo de Moradia</p>
-                      <p className="text-base">{family.socialSituation.housingType}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-gray-500">Condição</p>
+                      <p className="text-sm font-medium text-gray-500">
+                        Tipo de Moradia
+                      </p>
                       <p className="text-base">
-                        {family.socialSituation.housingCondition === "good"
-                          ? "Boa"
-                          : family.socialSituation.housingCondition === "regular"
-                            ? "Regular"
-                            : "Precária"}
+                        {family.socialSituation.housingType}
                       </p>
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-500">Serviços Básicos</p>
+                      <p className="text-sm font-medium text-gray-500">
+                        Condição
+                      </p>
+                      <p className="text-base">
+                        {family.socialSituation.housingCondition === "good"
+                          ? "Boa"
+                          : family.socialSituation.housingCondition ===
+                            "regular"
+                          ? "Regular"
+                          : "Precária"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-gray-500">
+                        Serviços Básicos
+                      </p>
                       <div className="flex flex-wrap gap-2 mt-1">
-                        {family.socialSituation.hasWater && <Badge variant="outline">Água</Badge>}
-                        {family.socialSituation.hasElectricity && <Badge variant="outline">Luz</Badge>}
-                        {family.socialSituation.hasSewage && <Badge variant="outline">Esgoto</Badge>}
-                        {family.socialSituation.hasGarbage && <Badge variant="outline">Coleta de Lixo</Badge>}
+                        {family.socialSituation.hasWater && (
+                          <Badge variant="outline">Água</Badge>
+                        )}
+                        {family.socialSituation.hasElectricity && (
+                          <Badge variant="outline">Luz</Badge>
+                        )}
+                        {family.socialSituation.hasSewage && (
+                          <Badge variant="outline">Esgoto</Badge>
+                        )}
+                        {family.socialSituation.hasGarbage && (
+                          <Badge variant="outline">Coleta de Lixo</Badge>
+                        )}
                       </div>
                     </div>
                     {family.socialSituation.income && (
                       <div>
-                        <p className="text-sm font-medium text-gray-500">Renda Familiar</p>
+                        <p className="text-sm font-medium text-gray-500">
+                          Renda Familiar
+                        </p>
                         <p className="text-base">
                           R${" "}
-                          {family.socialSituation.income.amount.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                          {family.socialSituation.income.amount.toLocaleString(
+                            "pt-BR",
+                            { minimumFractionDigits: 2 }
+                          )}
                         </p>
                       </div>
                     )}
@@ -347,14 +409,19 @@ export default function ViewFamilyPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
-                    {family.socialSituation.vulnerabilities && family.socialSituation.vulnerabilities.length > 0 ? (
-                      family.socialSituation.vulnerabilities.map((vulnerability) => (
-                        <Badge key={vulnerability} variant="destructive">
-                          {vulnerability}
-                        </Badge>
-                      ))
+                    {family.socialSituation.vulnerabilities &&
+                    family.socialSituation.vulnerabilities.length > 0 ? (
+                      family.socialSituation.vulnerabilities.map(
+                        (vulnerability) => (
+                          <Badge key={vulnerability} variant="destructive">
+                            {vulnerability}
+                          </Badge>
+                        )
+                      )
                     ) : (
-                      <p className="text-gray-500">Nenhuma vulnerabilidade identificada</p>
+                      <p className="text-gray-500">
+                        Nenhuma vulnerabilidade identificada
+                      </p>
                     )}
                   </div>
                 </CardContent>
@@ -366,7 +433,9 @@ export default function ViewFamilyPage() {
                     <CardTitle>Observações</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-700 whitespace-pre-wrap">{family.socialSituation.observations}</p>
+                    <p className="text-gray-700 whitespace-pre-wrap">
+                      {family.socialSituation.observations}
+                    </p>
                   </CardContent>
                 </Card>
               )}
@@ -374,7 +443,9 @@ export default function ViewFamilyPage() {
           ) : (
             <Card>
               <CardContent className="py-8">
-                <p className="text-center text-gray-500">Nenhuma informação social cadastrada</p>
+                <p className="text-center text-gray-500">
+                  Nenhuma informação social cadastrada
+                </p>
               </CardContent>
             </Card>
           )}
@@ -384,19 +455,25 @@ export default function ViewFamilyPage() {
           <Card>
             <CardHeader>
               <CardTitle>Documentos</CardTitle>
-              <CardDescription>{family.documents.length} documento(s) cadastrado(s)</CardDescription>
+              <CardDescription>
+                {family.documents.length} documento(s) cadastrado(s)
+              </CardDescription>
             </CardHeader>
             <CardContent>
               {family.documents.length > 0 ? (
                 <div className="space-y-2">
                   {family.documents.map((doc) => (
-                    <div key={doc.id} className="flex items-center justify-between p-3 border rounded-lg">
+                    <div
+                      key={doc.id}
+                      className="flex items-center justify-between p-3 border rounded-lg"
+                    >
                       <div className="flex items-center gap-3">
                         <FileText className="h-5 w-5 text-gray-400" />
                         <div>
                           <p className="font-medium">{doc.type}</p>
                           <p className="text-sm text-gray-500">
-                            {doc.fileName} • {(doc.fileSize / 1024 / 1024).toFixed(2)} MB
+                            {doc.fileName} •{" "}
+                            {(doc.fileSize / 1024 / 1024).toFixed(2)} MB
                           </p>
                         </div>
                       </div>
@@ -405,22 +482,28 @@ export default function ViewFamilyPage() {
                           doc.status === "approved"
                             ? "default"
                             : doc.status === "rejected"
-                              ? "destructive"
-                              : "secondary"
+                            ? "destructive"
+                            : "secondary"
                         }
                       >
-                        {doc.status === "approved" ? "Aprovado" : doc.status === "rejected" ? "Rejeitado" : "Pendente"}
+                        {doc.status === "approved"
+                          ? "Aprovado"
+                          : doc.status === "rejected"
+                          ? "Rejeitado"
+                          : "Pendente"}
                       </Badge>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-center text-gray-500 py-4">Nenhum documento cadastrado</p>
+                <p className="text-center text-gray-500 py-4">
+                  Nenhum documento cadastrado
+                </p>
               )}
             </CardContent>
           </Card>
         </TabsContent>
       </Tabs>
     </div>
-  )
+  );
 }

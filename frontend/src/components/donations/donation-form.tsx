@@ -4,7 +4,7 @@ import type React from "react";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { useToast } from "@/hooks/use-toast";
 import { v4 as uuidv4 } from "uuid";
 import { Plus, Trash2, Save } from "lucide-react";
 
@@ -108,6 +108,8 @@ export function DonationForm({
     quantity: 1,
     unit: "unidade",
   });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { toast } = useToast();
 
   // Atualiza o nome do destinatário quando uma família é selecionada
   useEffect(() => {
@@ -121,8 +123,9 @@ export function DonationForm({
 
   const handleAddItem = () => {
     if (!newItem.name || !newItem.quantity) {
-      toast("Preencha os campos do item", {
-        description: "Nome e quantidade são obrigatórios",
+      toast({
+        title: "Erro ao adicionar item",
+        description: "Preencha os campos do item",
       });
       return;
     }
@@ -151,29 +154,33 @@ export function DonationForm({
     e.preventDefault();
 
     if (items.length === 0) {
-      toast("Adicione pelo menos um item", {
-        description: "A doação precisa conter pelo menos um item",
+      toast({
+        title: "Erro ao salvar doação",
+        description: "Adicione pelo menos um item",
       });
       return;
     }
 
     if (!donationDate) {
-      toast("Data da doação é obrigatória", {
-        description: "Informe a data em que a doação foi registrada",
+      toast({
+        title: "Erro ao salvar doação",
+        description: "Data da doação é obrigatória",
       });
       return;
     }
 
     if (recipientType === "registered" && !selectedFamily) {
-      toast("Selecione uma família", {
-        description: "É necessário selecionar uma família cadastrada",
+      toast({
+        title: "Erro ao salvar doação",
+        description: "Selecione uma família",
       });
       return;
     }
 
     if (recipientType === "unregistered" && !recipientName) {
-      toast("Nome do beneficiário é obrigatório", {
-        description: "Informe o nome do beneficiário avulso",
+      toast({
+        title: "Erro ao salvar doação",
+        description: "Nome do beneficiário é obrigatório",
       });
       return;
     }
@@ -208,11 +215,13 @@ export function DonationForm({
       console.log("Donation data:", donationData);
 
       if (isEditing) {
-        toast("Doação atualizada com sucesso", {
+        toast({
+          title: "Doação atualizada",
           description: `A doação para ${recipientName} foi atualizada.`,
         });
       } else {
-        toast("Doação registrada com sucesso", {
+        toast({
+          title: "Doação registrada",
           description: `A doação para ${recipientName} foi registrada.`,
         });
       }
@@ -220,9 +229,10 @@ export function DonationForm({
       router.push("/donations");
     } catch (error) {
       console.error("Error saving donation:", error);
-      toast("Erro ao salvar doação", {
+      toast({
+        title: "Erro ao salvar doação",
         description:
-          "Ocorreu um erro ao processar sua solicitação. Tente novamente.",
+          "Ocorreu um erro ao processar sua solicitação. Tente novamente mais tarde.",
       });
     } finally {
       setIsLoading(false);

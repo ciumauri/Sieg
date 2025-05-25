@@ -1,31 +1,31 @@
-"use client"
+"use client";
 
-import type React from "react"
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
-import { toast } from "sonner"
-import { FileText, Upload, X, AlertCircle, FileIcon } from "lucide-react"
+import type React from "react";
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { FileText, Upload, X, AlertCircle, FileIcon } from "lucide-react";
 
 interface Document {
-  id: string
-  type: string
-  file: File | null
-  fileName: string
-  status: "pending" | "approved" | "rejected"
+  id: string;
+  type: string;
+  file: File | null;
+  fileName: string;
+  status: "pending" | "approved" | "rejected";
 }
 
 interface DocumentsData {
-  documents: Document[]
+  documents: Document[];
 }
 
 interface Step4Props {
-  data: DocumentsData
-  onDataChange: (data: DocumentsData) => void
-  onSubmit: () => void
-  onPrevious: () => void
+  data: DocumentsData;
+  onDataChange: (data: DocumentsData) => void;
+  onSubmit: () => void;
+  onPrevious: () => void;
 }
 
 const DOCUMENT_TYPES = [
@@ -35,38 +35,49 @@ const DOCUMENT_TYPES = [
   { id: "comprovante-endereco", label: "Comprovante de Endereço" },
   { id: "declaracao-escolar", label: "Declaração Escolar" },
   { id: "laudo-medico", label: "Laudo Médico" },
-]
+];
 
-export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Step4Props) {
-  const [formData, setFormData] = useState<DocumentsData>(data)
-  const [errors, setErrors] = useState<Record<string, string>>({})
+export function Step4Documents({
+  data,
+  onDataChange,
+  onSubmit,
+  onPrevious,
+}: Step4Props) {
+  const [formData, setFormData] = useState<DocumentsData>(data);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { toast } = useToast();
 
   // Atualizar o estado local quando os dados externos mudarem
   useEffect(() => {
-    setFormData(data)
-  }, [data])
+    setFormData(data);
+  }, [data]);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, documentType: string) => {
-    const file = e.target.files?.[0]
-    if (!file) return
+  const handleFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    documentType: string
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
 
     // Verificar se o documento já existe
-    const existingDocIndex = formData.documents.findIndex((doc) => doc.type === documentType)
+    const existingDocIndex = formData.documents.findIndex(
+      (doc) => doc.type === documentType
+    );
 
     if (existingDocIndex >= 0) {
       // Atualizar documento existente
-      const updatedDocuments = [...formData.documents]
+      const updatedDocuments = [...formData.documents];
       updatedDocuments[existingDocIndex] = {
         ...updatedDocuments[existingDocIndex],
         file,
         fileName: file.name,
         status: "pending",
-      }
+      };
 
       setFormData({
         ...formData,
         documents: updatedDocuments,
-      })
+      });
     } else {
       // Adicionar novo documento
       const newDocument: Document = {
@@ -75,58 +86,60 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
         file,
         fileName: file.name,
         status: "pending",
-      }
+      };
 
       setFormData({
         ...formData,
         documents: [...formData.documents, newDocument],
-      })
+      });
     }
-  }
+  };
 
   const removeDocument = (documentType: string) => {
     setFormData({
       ...formData,
       documents: formData.documents.filter((doc) => doc.type !== documentType),
-    })
+    });
 
-    toast("Documento removido", {
+    toast({
+      title: "Documento removido",
       description: "O documento foi removido com sucesso.",
-    })
-  }
+    });
+  };
 
   const getDocumentByType = (type: string) => {
-    return formData.documents.find((doc) => doc.type === type)
-  }
+    return formData.documents.find((doc) => doc.type === type);
+  };
 
   const getDocumentLabel = (type: string) => {
-    return DOCUMENT_TYPES.find((docType) => docType.id === type)?.label || type
-  }
+    return DOCUMENT_TYPES.find((docType) => docType.id === type)?.label || type;
+  };
 
   const validateForm = () => {
-    const newErrors: Record<string, string> = {}
+    const newErrors: Record<string, string> = {};
 
     if (formData.documents.length === 0) {
-      newErrors.documents = "Adicione pelo menos um documento"
+      newErrors.documents = "Adicione pelo menos um documento";
     }
 
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
+    e.preventDefault();
 
     if (validateForm()) {
-      onDataChange(formData)
-      onSubmit()
+      onDataChange(formData);
+      onSubmit();
     } else {
-      toast("Formulário incompleto", {
+      toast({
+        title: "Formulário incompleto",
         description: "Por favor, adicione pelo menos um documento.",
         variant: "destructive",
-      })
+      });
     }
-  }
+  };
 
   return (
     <Card>
@@ -134,9 +147,12 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
         <form onSubmit={handleSubmit}>
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-1">4. Documentos</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-1">
+                4. Documentos
+              </h2>
               <p className="text-sm text-gray-600 mb-4">
-                Faça o upload dos documentos necessários para o cadastro da família.
+                Faça o upload dos documentos necessários para o cadastro da
+                família.
               </p>
             </div>
 
@@ -149,15 +165,20 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {DOCUMENT_TYPES.map((docType) => {
-                const document = getDocumentByType(docType.id)
+                const document = getDocumentByType(docType.id);
 
                 return (
                   <div
                     key={docType.id}
-                    className={`p-4 rounded-lg border ${document ? "bg-gray-50" : "border-dashed"}`}
+                    className={`p-4 rounded-lg border ${
+                      document ? "bg-gray-50" : "border-dashed"
+                    }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <Label htmlFor={`file-${docType.id}`} className="font-medium">
+                      <Label
+                        htmlFor={`file-${docType.id}`}
+                        className="font-medium"
+                      >
                         {docType.label}
                       </Label>
                       {document && (
@@ -171,7 +192,9 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
                               Aprovado
                             </span>
                           ) : (
-                            <span className="text-xs text-red-600 bg-red-100 px-2 py-0.5 rounded-full">Rejeitado</span>
+                            <span className="text-xs text-red-600 bg-red-100 px-2 py-0.5 rounded-full">
+                              Rejeitado
+                            </span>
                           )}
                         </div>
                       )}
@@ -181,7 +204,9 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-sm">
                           <FileIcon className="h-4 w-4 text-blue-600" />
-                          <span className="truncate max-w-[180px]">{document.fileName}</span>
+                          <span className="truncate max-w-[180px]">
+                            {document.fileName}
+                          </span>
                         </div>
                         <div className="flex gap-2">
                           <Button
@@ -190,9 +215,11 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
                             size="sm"
                             className="h-8 px-2"
                             onClick={() => {
-                              const fileInput = document.getElementById(`file-${docType.id}`) as HTMLInputElement
+                              const fileInput = document.getElementById(
+                                `file-${docType.id}`
+                              ) as HTMLInputElement;
                               if (fileInput) {
-                                fileInput.click()
+                                fileInput.click();
                               }
                             }}
                           >
@@ -216,7 +243,9 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
                           className="flex flex-col items-center gap-2 cursor-pointer"
                         >
                           <FileText className="h-8 w-8 text-gray-400" />
-                          <span className="text-sm text-gray-500">Clique para fazer upload</span>
+                          <span className="text-sm text-gray-500">
+                            Clique para fazer upload
+                          </span>
                         </label>
                       </div>
                     )}
@@ -229,7 +258,7 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
                       onChange={(e) => handleFileChange(e, docType.id)}
                     />
                   </div>
-                )
+                );
               })}
             </div>
 
@@ -243,5 +272,5 @@ export function Step4Documents({ data, onDataChange, onSubmit, onPrevious }: Ste
         </form>
       </CardContent>
     </Card>
-  )
+  );
 }
