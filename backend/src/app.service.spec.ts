@@ -1,5 +1,13 @@
+import { AppService } from './app.service';
+
 describe('AppService', () => {
-  it('should return true', () => {
-    expect(true).toBe(true);
+  let service: AppService;
+
+  beforeEach(() => {
+    service = new AppService();
+  });
+
+  it('should be defined', () => {
+    expect(service).toBeDefined();
   });
 });
