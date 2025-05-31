@@ -1,0 +1,15 @@
+# dependencies
+node_modules
+
+# build outputs
+dist/
+
+# misc
+.env
+
+# IDE specific
+.vscode/
+
+# OS specific
+.DS_Store
+Thumbs.db 
