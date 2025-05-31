@@ -1,3 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
 
-npm test && npm run test:e2e
+npx lint-staged 
