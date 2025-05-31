@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TypeOrmConfigService } from './database/typeorm-config';
 import { ConfigModule } from '@nestjs/config';
+import { FamilyController } from './family/family.controller';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { ConfigModule } from '@nestjs/config';
       useClass: TypeOrmConfigService,
     }),
   ],
-  controllers: [AppController],
+  controllers: [AppController, FamilyController],
   providers: [AppService],
 })
 export class AppModule {}
