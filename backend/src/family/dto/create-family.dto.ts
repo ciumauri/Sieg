@@ -3,17 +3,17 @@ import { IsString, IsNotEmpty } from 'class-validator';
 export class CreateFamilyDto {
   @IsString()
   @IsNotEmpty()
-  familyName: string;
+  readonly familyName: string;
 
   @IsString()
   @IsNotEmpty()
-  cep: string;
+  readonly cep: string;
 
   @IsString()
   @IsNotEmpty()
-  address: string;
+  readonly address: string;
 
   @IsString()
   @IsNotEmpty()
-  neighborhood: string;
+  readonly neighborhood: string;
 }
