@@ -3,57 +3,40 @@ import {
   Get,
   Post,
   Body,
-  Param,
   Patch,
+  Param,
   Delete,
 } from '@nestjs/common';
+import { FamilyService } from './family.service';
+import { CreateFamilyDto } from './dto/create-family.dto';
+import { UpdateFamilyDto } from './dto/update-family.dto';
 
-interface CreateFamilyDto {
-  name: string;
-}
-
-@Controller('families')
+@Controller('family')
 export class FamilyController {
-  private families: CreateFamilyDto[] = [];
+  constructor(private readonly familyService: FamilyService) {}
+
+  @Post()
+  create(@Body() createFamilyDto: CreateFamilyDto) {
+    return this.familyService.create(createFamilyDto);
+  }
 
   @Get()
   findAll() {
-    return {
-      message: 'Lista de famílias',
-      data: this.families,
-    };
+    return this.familyService.findAll();
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    const family = this.families[+id];
-    if (!family) {
-      return { message: `Família com id #${id} não encontrada` };
-    }
-    return { message: `Família encontrada`, data: family };
-  }
-
-  @Post()
-  create(@Body() body: CreateFamilyDto) {
-    this.families.push(body);
-    return {
-      message: 'Família criada com sucesso!',
-      data: body,
-    };
+    return this.familyService.findOne(+id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() body: CreateFamilyDto) {
-    return {
-      message: `Atualização Família de id #${id}`,
-      data: body,
-    };
+  update(@Param('id') id: string, @Body() updateFamilyDto: UpdateFamilyDto) {
+    return this.familyService.update(+id, updateFamilyDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return {
-      message: `Deletada Família de id #${id}`,
-    };
+    return this.familyService.remove(+id);
   }
 }
