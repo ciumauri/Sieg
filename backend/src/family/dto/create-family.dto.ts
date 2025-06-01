@@ -1,6 +1,19 @@
+import { IsString, IsNotEmpty } from 'class-validator';
+
 export class CreateFamilyDto {
-  readonly familyName: string;
-  readonly cep: string;
-  readonly address: string;
-  readonly neighborhood: string;
+  @IsString()
+  @IsNotEmpty()
+  familyName: string;
+
+  @IsString()
+  @IsNotEmpty()
+  cep: string;
+
+  @IsString()
+  @IsNotEmpty()
+  address: string;
+
+  @IsString()
+  @IsNotEmpty()
+  neighborhood: string;
 }
