@@ -1,6 +1,6 @@
 export class CreateFamilyDto {
-  familyName: string;
-  cep: string;
-  address: string;
-  neighborhood: string;
+  readonly familyName: string;
+  readonly cep: string;
+  readonly address: string;
+  readonly neighborhood: string;
 }
