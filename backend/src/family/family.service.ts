@@ -38,15 +38,7 @@ export class FamilyService {
   }
 
   findAll() {
-    return this.family.map((family) => ({
-      id: family.id,
-      familyName: family.familyName,
-      cep: family.cep,
-      address: family.address,
-      neighborhood: family.neighborhood,
-      createdAt: family.createdAt,
-      updatedAt: family.updatedAt,
-    }));
+    return this.family;
   }
 
   findOne(id: number) {
@@ -59,24 +51,27 @@ export class FamilyService {
 
   update(id: number, updateFamilyDto: UpdateFamilyDto) {
     const familyIndex = this.family.findIndex((family) => family.id === id);
-    if (familyIndex > -1) {
-      const updatedFamily = {
-        ...this.family[familyIndex],
-        ...updateFamilyDto,
-        updatedAt: new Date(),
-      };
-      this.family[familyIndex] = updatedFamily;
-      return updatedFamily;
+    if (familyIndex === -1) {
+      throw new HttpException('Family not found', HttpStatus.NOT_FOUND);
     }
-    return null;
+
+    const updatedFamily = {
+      ...this.family[familyIndex],
+      ...updateFamilyDto,
+      updatedAt: new Date(),
+    };
+
+    this.family[familyIndex] = updatedFamily;
+    return updatedFamily;
   }
 
   remove(id: number) {
     const familyIndex = this.family.findIndex((family) => family.id === id);
-    if (familyIndex > -1) {
-      const removedFamily = this.family.splice(familyIndex, 1);
-      return removedFamily[0];
+    if (familyIndex === -1) {
+      throw new HttpException('Family not found', HttpStatus.NOT_FOUND);
     }
-    return null;
+
+    const removedFamily = this.family.splice(familyIndex, 1)[0];
+    return removedFamily;
   }
 }
