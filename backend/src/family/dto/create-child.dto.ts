@@ -5,7 +5,7 @@ export class CreateChildDto {
   name: string;
 
   @IsDateString()
-  birthDate: Date;
+  birthDate: string;
 
   @IsString()
   gender: string;
@@ -18,29 +18,37 @@ export class CreateChildDto {
   @IsString()
   rg?: string;
 
+  @IsOptional()
   @IsString()
-  address: string;
+  address?: string;
 
+  @IsOptional()
   @IsString()
-  neighborhood: string;
+  neighborhood?: string;
 
+  @IsOptional()
   @IsString()
-  city: string;
+  city?: string;
 
+  @IsOptional()
   @IsString()
-  school: string;
+  school?: string;
 
+  @IsOptional()
   @IsString()
-  grade: string;
+  grade?: string;
 
+  @IsOptional()
   @IsString()
-  shift: string;
+  shift?: string;
 
+  @IsOptional()
   @IsString()
-  contactPhone: string;
+  contactPhone?: string;
 
+  @IsOptional()
   @IsString()
-  bloodType: string;
+  bloodType?: string;
 
   @IsOptional()
   @IsBoolean()
