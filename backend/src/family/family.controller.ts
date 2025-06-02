@@ -6,8 +6,7 @@ import {
   Patch,
   Param,
   Delete,
-  HttpException,
-  HttpStatus,
+  NotFoundException,
 } from '@nestjs/common';
 import { FamilyService } from './family.service';
 import { CreateFamilyDto } from './dto/create-family.dto';
@@ -28,13 +27,7 @@ export class FamilyController {
         data: family,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw error;
     }
   }
 
@@ -47,13 +40,7 @@ export class FamilyController {
         data: families,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw error;
     }
   }
 
@@ -66,13 +53,7 @@ export class FamilyController {
         data: family,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.NOT_FOUND,
-      );
+      throw new NotFoundException(error.message);
     }
   }
 
@@ -88,13 +69,7 @@ export class FamilyController {
         data: family,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw error;
     }
   }
 
@@ -104,95 +79,68 @@ export class FamilyController {
       await this.familyService.remove(id);
       return {
         status: 'success',
-        message: 'Family deleted successfully',
+        data: null,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw error;
     }
   }
 
   // Child-related endpoints
-  @Post(':familyId/children')
+  @Post(':id/children')
   async createChild(
-    @Param('familyId') familyId: string,
+    @Param('id') id: string,
     @Body() createChildDto: CreateChildDto,
   ) {
     try {
-      const child = await this.familyService.createChild(
-        familyId,
-        createChildDto,
-      );
+      const child = await this.familyService.createChild(id, createChildDto);
       return {
         status: 'success',
         data: child,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw new NotFoundException(error.message);
     }
   }
 
-  @Get(':familyId/children')
-  async findAllChildren(@Param('familyId') familyId: string) {
+  @Get(':id/children')
+  async findAllChildren(@Param('id') id: string) {
     try {
-      const children = await this.familyService.findAllChildren(familyId);
+      const children = await this.familyService.findAllChildren(id);
       return {
         status: 'success',
         data: children,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw new NotFoundException(error.message);
     }
   }
 
-  @Get(':familyId/children/:childId')
+  @Get(':id/children/:childId')
   async findOneChild(
-    @Param('familyId') familyId: string,
+    @Param('id') id: string,
     @Param('childId') childId: string,
   ) {
     try {
-      const child = await this.familyService.findOneChild(familyId, childId);
+      const child = await this.familyService.findOneChild(id, childId);
       return {
         status: 'success',
         data: child,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.NOT_FOUND,
-      );
+      throw new NotFoundException(error.message);
     }
   }
 
-  @Patch(':familyId/children/:childId')
+  @Patch(':id/children/:childId')
   async updateChild(
-    @Param('familyId') familyId: string,
+    @Param('id') id: string,
     @Param('childId') childId: string,
     @Body() updateChildDto: UpdateChildDto,
   ) {
     try {
       const child = await this.familyService.updateChild(
-        familyId,
+        id,
         childId,
         updateChildDto,
       );
@@ -201,35 +149,23 @@ export class FamilyController {
         data: child,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw error;
     }
   }
 
-  @Delete(':familyId/children/:childId')
+  @Delete(':id/children/:childId')
   async removeChild(
-    @Param('familyId') familyId: string,
+    @Param('id') id: string,
     @Param('childId') childId: string,
   ) {
     try {
-      await this.familyService.removeChild(familyId, childId);
+      await this.familyService.removeChild(id, childId);
       return {
         status: 'success',
-        message: 'Child deleted successfully',
+        data: null,
       };
     } catch (error) {
-      throw new HttpException(
-        {
-          status: 'error',
-          message: error.message,
-        },
-        HttpStatus.INTERNAL_SERVER_ERROR,
-      );
+      throw error;
     }
   }
 }
