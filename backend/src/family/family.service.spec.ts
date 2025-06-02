@@ -49,7 +49,6 @@ describe('FamilyService', () => {
               .mockImplementation((entity) => Promise.resolve(entity)),
             find: jest.fn().mockResolvedValue([mockFamily]),
             findOne: jest.fn().mockImplementation((options) => {
-              console.log('FIND ONE FAMILY OPTIONS:', options);
               if (options.where?.id === mockFamily.id) {
                 return Promise.resolve(mockFamily);
               }
