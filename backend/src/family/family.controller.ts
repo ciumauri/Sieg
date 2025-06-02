@@ -20,28 +20,20 @@ export class FamilyController {
 
   @Post()
   async create(@Body() createFamilyDto: CreateFamilyDto) {
-    try {
-      const family = await this.familyService.create(createFamilyDto);
-      return {
-        status: 'success',
-        data: family,
-      };
-    } catch (error) {
-      throw error;
-    }
+    const family = await this.familyService.create(createFamilyDto);
+    return {
+      status: 'success',
+      data: family,
+    };
   }
 
   @Get()
   async findAll() {
-    try {
-      const families = await this.familyService.findAll();
-      return {
-        status: 'success',
-        data: families,
-      };
-    } catch (error) {
-      throw error;
-    }
+    const families = await this.familyService.findAll();
+    return {
+      status: 'success',
+      data: families,
+    };
   }
 
   @Get(':id')
@@ -62,28 +54,20 @@ export class FamilyController {
     @Param('id') id: string,
     @Body() updateFamilyDto: UpdateFamilyDto,
   ) {
-    try {
-      const family = await this.familyService.update(id, updateFamilyDto);
-      return {
-        status: 'success',
-        data: family,
-      };
-    } catch (error) {
-      throw error;
-    }
+    const family = await this.familyService.update(id, updateFamilyDto);
+    return {
+      status: 'success',
+      data: family,
+    };
   }
 
   @Delete(':id')
   async remove(@Param('id') id: string) {
-    try {
-      await this.familyService.remove(id);
-      return {
-        status: 'success',
-        data: null,
-      };
-    } catch (error) {
-      throw error;
-    }
+    await this.familyService.remove(id);
+    return {
+      status: 'success',
+      data: null,
+    };
   }
 
   // Child-related endpoints
@@ -138,19 +122,15 @@ export class FamilyController {
     @Param('childId') childId: string,
     @Body() updateChildDto: UpdateChildDto,
   ) {
-    try {
-      const child = await this.familyService.updateChild(
-        id,
-        childId,
-        updateChildDto,
-      );
-      return {
-        status: 'success',
-        data: child,
-      };
-    } catch (error) {
-      throw error;
-    }
+    const child = await this.familyService.updateChild(
+      id,
+      childId,
+      updateChildDto,
+    );
+    return {
+      status: 'success',
+      data: child,
+    };
   }
 
   @Delete(':id/children/:childId')
@@ -158,14 +138,10 @@ export class FamilyController {
     @Param('id') id: string,
     @Param('childId') childId: string,
   ) {
-    try {
-      await this.familyService.removeChild(id, childId);
-      return {
-        status: 'success',
-        data: null,
-      };
-    } catch (error) {
-      throw error;
-    }
+    await this.familyService.removeChild(id, childId);
+    return {
+      status: 'success',
+      data: null,
+    };
   }
 }
