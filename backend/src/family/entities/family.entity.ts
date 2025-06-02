@@ -4,6 +4,7 @@ import {
   Column,
   OneToMany,
   CreateDateColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import { Child } from './child.entity';
 
@@ -48,9 +49,12 @@ export class Family {
   @Column()
   address: string;
 
+  @OneToMany(() => Child, (child) => child.family, { cascade: true })
+  children: Child[];
+
   @CreateDateColumn()
   createdAt: Date;
 
-  @OneToMany(() => Child, (child) => child.family, { cascade: true })
-  children: Child[];
+  @UpdateDateColumn()
+  updatedAt: Date;
 }
