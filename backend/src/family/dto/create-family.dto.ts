@@ -1,19 +1,43 @@
-import { IsString, IsNotEmpty } from 'class-validator';
+import { IsString, IsOptional, IsNumber, IsNotEmpty } from 'class-validator';
 
 export class CreateFamilyDto {
   @IsString()
   @IsNotEmpty()
-  readonly familyName: string;
+  responsibleName: string;
 
   @IsString()
   @IsNotEmpty()
-  readonly cep: string;
+  relationship: string;
 
   @IsString()
-  @IsNotEmpty()
-  readonly address: string;
+  gender: string;
 
   @IsString()
-  @IsNotEmpty()
-  readonly neighborhood: string;
+  cpf: string;
+
+  @IsString()
+  rg: string;
+
+  @IsString()
+  profession: string;
+
+  @IsNumber()
+  monthlyIncome: number;
+
+  @IsString()
+  phone: string;
+
+  @IsOptional()
+  @IsString()
+  nis?: string;
+
+  @IsOptional()
+  @IsString()
+  voterTitle?: string;
+
+  @IsString()
+  maritalStatus: string;
+
+  @IsString()
+  address: string;
 }
