@@ -7,6 +7,7 @@ import { CreateFamilyDto } from './dto/create-family.dto';
 import { UpdateFamilyDto } from './dto/update-family.dto';
 import { CreateChildDto } from './dto/create-child.dto';
 import { UpdateChildDto } from './dto/update-child.dto';
+import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class FamilyService {
@@ -20,12 +21,17 @@ export class FamilyService {
 
   // CRUD Family
   async create(createFamilyDto: CreateFamilyDto): Promise<Family> {
-    const family = this.familyRepository.create(createFamilyDto);
+    const family = this.familyRepository.create({
+      ...createFamilyDto,
+      id: uuidv4(),
+    });
     return this.familyRepository.save(family);
   }
 
   async findAll(): Promise<Family[]> {
-    return this.familyRepository.find({ relations: ['children'] });
+    return this.familyRepository.find({
+      relations: ['children'],
+    });
   }
 
   async findOne(id: string): Promise<Family> {
@@ -33,7 +39,9 @@ export class FamilyService {
       where: { id },
       relations: ['children'],
     });
-    if (!family) throw new NotFoundException('Family not found');
+    if (!family) {
+      throw new NotFoundException(`Family with ID ${id} not found`);
+    }
     return family;
   }
 
@@ -54,13 +62,18 @@ export class FamilyService {
     createChildDto: CreateChildDto,
   ): Promise<Child> {
     const family = await this.findOne(familyId);
-    const child = this.childRepository.create({ ...createChildDto, family });
+    const child = this.childRepository.create({
+      ...createChildDto,
+      id: uuidv4(),
+      family,
+    });
     return this.childRepository.save(child);
   }
 
   async findAllChildren(familyId: string): Promise<Child[]> {
+    const family = await this.findOne(familyId);
     return this.childRepository.find({
-      where: { family: { id: familyId } },
+      where: { family: { id: family.id } },
     });
   }
 
@@ -68,7 +81,11 @@ export class FamilyService {
     const child = await this.childRepository.findOne({
       where: { id: childId, family: { id: familyId } },
     });
-    if (!child) throw new NotFoundException('Child not found');
+    if (!child) {
+      throw new NotFoundException(
+        `Child with ID ${childId} not found in family ${familyId}`,
+      );
+    }
     return child;
   }
 
