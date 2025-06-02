@@ -100,6 +100,7 @@ export class FamilyService {
   }
 
   async removeChild(familyId: string, childId: string): Promise<void> {
+    await this.findOne(familyId);
     const child = await this.findOneChild(familyId, childId);
     await this.childRepository.remove(child);
   }
