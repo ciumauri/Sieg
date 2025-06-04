@@ -1,76 +1,100 @@
-import { IsString, IsOptional, IsBoolean, IsDateString } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  IsOptional,
+  IsDateString,
+  IsBoolean,
+} from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateChildDto {
+  @ApiProperty({ example: 'João Silva' })
   @IsString()
+  @IsNotEmpty()
   name: string;
 
+  @ApiProperty({ example: '2010-01-01' })
   @IsDateString()
+  @IsNotEmpty()
   birthDate: string;
 
+  @ApiProperty({ example: 'Masculino' })
   @IsString()
+  @IsNotEmpty()
   gender: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: '123.456.789-00' })
   @IsString()
+  @IsOptional()
   cpf?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: '12.345.678-9' })
   @IsString()
+  @IsOptional()
   rg?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: '123456789' })
   @IsString()
-  address?: string;
+  @IsOptional()
+  nis?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Título de Eleitor' })
   @IsString()
-  neighborhood?: string;
+  @IsOptional()
+  voterTitle?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Escola Municipal' })
   @IsString()
-  city?: string;
-
   @IsOptional()
-  @IsString()
   school?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: '5º ano' })
   @IsString()
+  @IsOptional()
   grade?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Manhã' })
   @IsString()
+  @IsOptional()
   shift?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: '(11) 99999-9999' })
   @IsString()
+  @IsOptional()
   contactPhone?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'A+' })
   @IsString()
+  @IsOptional()
   bloodType?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: true })
   @IsBoolean()
+  @IsOptional()
   hasSpecialNeeds?: boolean;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'TDAH' })
   @IsString()
+  @IsOptional()
   specialNeeds?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: true })
   @IsBoolean()
+  @IsOptional()
   hasMedicalReport?: boolean;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: true })
   @IsBoolean()
+  @IsOptional()
   takesMedication?: boolean;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Ritalina 10mg' })
   @IsString()
+  @IsOptional()
   medicationUsage?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Alergia a amendoim' })
   @IsString()
+  @IsOptional()
   allergies?: string;
 }
