@@ -33,9 +33,6 @@ describe('CreateChildDto', () => {
 
     dto.cpf = '12345678900';
     dto.rg = '1234567';
-    dto.address = '123 Main St';
-    dto.neighborhood = 'Downtown';
-    dto.city = 'São Paulo';
     dto.school = 'School Name';
     dto.grade = '5th Grade';
     dto.shift = 'Morning';
