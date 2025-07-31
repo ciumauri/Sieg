@@ -14,8 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sieg - Sistema Integrado Égide",
-  description: "Sistema Integrado Égide",
+  title: "Associação Égide - Sistema Integrado",
+  description: "Sistema Integrado Égide - Gestão de famílias e crianças",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

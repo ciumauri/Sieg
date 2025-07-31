@@ -2,6 +2,7 @@
 
 import type React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import {
   Home,
@@ -109,11 +110,20 @@ export function Sidebar() {
   return (
     <div className="flex h-screen w-64 flex-col bg-white border-r border-gray-200">
       {/* Header */}
-      <div className="flex items-center gap-2 p-4 border-b border-gray-200">
-        <div className="flex items-center justify-center w-8 h-8 bg-indigo-600 rounded-lg">
-          <Shield className="w-5 h-5 text-white" />
+      <div className="flex items-center gap-3 p-4 border-b border-gray-200">
+        <div className="flex items-center justify-center w-10 h-10">
+          <Image
+            src="/logo.png"
+            alt="Associação Égide"
+            width={40}
+            height={40}
+            className="object-contain"
+          />
         </div>
-        <span className="text-xl font-bold text-gray-900">SIEG</span>
+        <div className="flex flex-col">
+          <span className="text-sm font-semibold text-gray-900">Associação</span>
+          <span className="text-lg font-bold text-gray-900">Égide</span>
+        </div>
       </div>
 
       {/* Navigation */}
